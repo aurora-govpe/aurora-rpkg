@@ -17,18 +17,22 @@
 - **Júlia Nascimento Barreto**. Author.
   [](https://orcid.org/0009-0004-2851-7770)
 
+- **Hortênsia Nunes Braz de Oliveira**. Author.
+  [](https://orcid.org/0009-0002-3638-7211)
+
 ## Citation
 
 Source:
 [`DESCRIPTION`](https://github.com/aurora-govpe/aurora-rpkg/blob/main/DESCRIPTION)
 
 Leite A, Wasiliew M, Vasconcelos H, Amorim C, Bezerra D, Nascimento
-Barreto J (2026). *aurora: Build Stateless Web Apps with 'plumber2'*. R
-package version 0.1.13, <https://github.com/aurora-govpe/aurora-rpkg>.
+Barreto J, Nunes Braz de Oliveira H (2026). *aurora: Build Stateless Web
+Apps with 'plumber2'*. R package version 0.1.13,
+<https://github.com/aurora-govpe/aurora-rpkg>.
 
     @Manual{,
       title = {aurora: Build Stateless Web Apps with 'plumber2'},
-      author = {André Leite and Marcos Wasiliew and Hugo Vasconcelos and Carlos Amorim and Diogo Bezerra and Júlia {Nascimento Barreto}},
+      author = {André Leite and Marcos Wasiliew and Hugo Vasconcelos and Carlos Amorim and Diogo Bezerra and Júlia {Nascimento Barreto} and Hortênsia {Nunes Braz de Oliveira}},
       year = {2026},
       note = {R package version 0.1.13},
       url = {https://github.com/aurora-govpe/aurora-rpkg},
