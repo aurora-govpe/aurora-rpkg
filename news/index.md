@@ -1,5 +1,10 @@
 # Changelog
 
+## aurora 0.1.13
+
+- The package now requires R \>= 4.2, because ‘plumber2’ and ‘waysign’,
+  hard dependencies, do.
+
 ## aurora 0.1.12
 
 CRAN release: 2026-06-24

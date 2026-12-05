@@ -1,7 +1,6 @@
 # Unbox a scalar for a JSON response, NULL-safe
 
-Wraps
-[`jsonlite::unbox()`](https://jeroen.r-universe.dev/jsonlite/reference/unbox.html)
+Wraps [`jsonlite::unbox()`](https://rdrr.io/pkg/jsonlite/man/unbox.html)
 so a length-1 value serializes as a JSON scalar instead of a 1-element
 array, while `NULL`/empty input returns `NULL` (which serializes as JSON
 `null` or is dropped) instead of `[]`. The `[]` case is a common

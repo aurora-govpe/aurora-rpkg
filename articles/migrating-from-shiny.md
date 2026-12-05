@@ -74,8 +74,8 @@ The reserved handler arguments are `request`, `response`, `query`,
 Note: reqres `set_cookie(same_site=)` wants `"Lax"`/`"Strict"`/`"None"`
 (capitalised). length-1 vectors are **not** auto-unboxed by the `json`
 serializer, so scalars serialize as 1-element arrays —
-[`jsonlite::unbox()`](https://jeroen.r-universe.dev/jsonlite/reference/unbox.html)
-them where a scalar is required (or use a dedicated serializer like
+[`jsonlite::unbox()`](https://rdrr.io/pkg/jsonlite/man/unbox.html) them
+where a scalar is required (or use a dedicated serializer like
 `geojson`).
 
 ### 3. No `@filter` / `preempt` / `forward()`
