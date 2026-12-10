@@ -19,7 +19,7 @@ aurora_shinyproxy_yaml(
   env = NULL,
   wrap = FALSE,
   write = FALSE,
-  file = NULL
+  file = "shinyproxy-app.yml"
 )
 ```
 
@@ -68,10 +68,7 @@ aurora_shinyproxy_yaml(
 
 - file:
 
-  Output path. Required when `write = TRUE` (there is no default path –
-  pass an explicit location, e.g. one under
-  [`tempdir()`](https://rdrr.io/r/base/tempfile.html)); `NULL`
-  otherwise.
+  Output path used when `write = TRUE`.
 
 ## Value
 
