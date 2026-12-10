@@ -221,11 +221,12 @@ dockerfile_alpine <- function(name, base, build_deps, runtime_deps, pkgs, port, 
 #'   default. (`pkg_sysreqs()` auto-resolution proved unreliable, so aurora ships
 #'   comprehensive defaults instead -- extra `-dev` packages are build-time only.)
 #' @param port Port exposed and bound (via the `AURORA_PORT` env var).
-#' @param aurora_source pak/remotes spec used to install aurora in the image.
-#'   Defaults to the pinned release `"aurora-govpe/aurora-rpkg@v0.1.12"` for
-#'   reproducible builds. Avoid an unpinned moving ref (a branch): it interacts
-#'   badly with Docker's layer cache, which can silently keep an old commit on
-#'   rebuild. Bump this default (or pass an explicit `@tag`) per release.
+#' @param aurora_source pak package spec used to install aurora in the image.
+#'   Defaults to `"aurora"`, the released version on CRAN. Pass a GitHub spec
+#'   to install a development version instead, pinned to a tag or commit, e.g.
+#'   `"aurora-govpe/aurora-rpkg@v0.1.13"`. Avoid an unpinned moving ref (a
+#'   branch): it interacts badly with Docker's layer cache, which can silently
+#'   keep an old commit on rebuild.
 #' @param tz Timezone baked into the image as `ENV TZ=` (set before R starts, so
 #'   it applies to system logs, R's date-times, and DB drivers). Defaults to
 #'   `"America/Recife"`; pass `NULL` (or `""`) to omit the line. On `"alpine"`
@@ -245,7 +246,7 @@ aurora_dockerfile <- function(dir = ".",
                               base = NULL,
                               sysdeps = "auto",
                               port = 8000L,
-                              aurora_source = "aurora-govpe/aurora-rpkg@v0.1.12",
+                              aurora_source = "aurora",
                               tz = "America/Recife",
                               locale = "pt_BR.UTF-8",
                               write = TRUE) {
@@ -335,10 +336,11 @@ aurora_dockerfile <- function(dir = ".",
     cli::cli_alert_info("{.path data/} is excluded -- mount it at runtime (e.g. {.code -v ./data:/app/data:ro}).")
   }
 
-  # Reproducibility: a moving ref (a branch) interacts badly with Docker's layer
-  # cache -- a rebuild reuses the cached install layer and silently keeps the old
-  # commit. Nudge toward pinning a tag/commit.
-  if (!grepl("@", aurora_source)) {
+  # Reproducibility: a moving GitHub ref (a branch) interacts badly with Docker's
+  # layer cache -- a rebuild reuses the cached install layer and silently keeps
+  # the old commit. Nudge toward pinning a tag/commit. A bare package name (the
+  # default, a CRAN release) is not a moving ref.
+  if (grepl("/", aurora_source, fixed = TRUE) && !grepl("@", aurora_source, fixed = TRUE)) {
     cli::cli_alert_info(c(
       "aurora is installed from {.val {aurora_source}} (unpinned ref)."
     ))

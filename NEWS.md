@@ -1,6 +1,13 @@
 # aurora 0.1.13
 
 - The package now requires R >= 4.2, because 'plumber2' and 'waysign', hard dependencies, do.
+- `aurora_dockerfile(aurora_source = )` now defaults to `"aurora"`, so generated
+  images install the released package from CRAN instead of a pinned GitHub tag.
+  Pass a GitHub spec (e.g. `"aurora-govpe/aurora-rpkg@v0.1.13"`) to install a
+  development version; the "unpinned ref" hint now only fires for GitHub specs
+  without an `@tag`.
+- Author metadata updated: corrected name spellings, added ORCIDs, and added
+  Hortênsia Nunes Braz de Oliveira as an author.
 
 # aurora 0.1.12
 
