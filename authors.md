@@ -23,7 +23,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/aurora-govpe/aurora-rpkg/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/aurora-govpe/aurora-rpkg/blob/v0.1.13/DESCRIPTION)
 
 Leite A, Wasiliew M, Vasconcelos H, Amorim C, Bezerra D, Nascimento
 Barreto J, Nunes Braz de Oliveira H (2026). *aurora: Build Stateless Web
