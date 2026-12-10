@@ -32,7 +32,7 @@
 
     <a class="navbar-brand me-2" href="index.html">aurora</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.13</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -128,17 +128,14 @@ Browser ◀──▶ plumber2 server (aurora_app)
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># From GitHub — latest release (recommended):</span></span>
-<span><span class="co"># install.packages("pak")</span></span>
-<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"aurora-govpe/aurora-rpkg@v0.1.5"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="co"># From CRAN (recommended):</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"aurora"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Development version (main branch):</span></span>
-<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"aurora-govpe/aurora-rpkg"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># From CRAN (once published):</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"aurora"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co"># install.packages("pak")</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"aurora-govpe/aurora-rpkg"</span><span class="op">)</span></span></code></pre></div>
 <blockquote>
-<p><code>remotes</code>/<code>devtools</code> work too: <code>remotes::install_github("aurora-govpe/aurora-rpkg@v0.1.5")</code>.</p>
+<p>A specific release can be pinned by tag: <code>pak::pak("aurora-govpe/aurora-rpkg@v0.1.13")</code>.</p>
 </blockquote>
 </div>
 <div class="section level2">
@@ -314,8 +311,8 @@ Browser ◀──▶ plumber2 server (aurora_app)
 </h2>
 <ul>
 <li>
-<strong>Andre Leite</strong> — maintainer (<a href="mailto:leite@castlab.org" class="email">leite@castlab.org</a>)</li>
-<li>Marcos Wasilew · Hugo Vasconcelos · Carlos Amorin · Diogo Bezerra · Júlia Nascimento Barreto</li>
+<strong>André Leite</strong> — maintainer (<a href="mailto:leite@castlab.org" class="email">leite@castlab.org</a>)</li>
+<li>Marcos Wasiliew · Hugo Vasconcelos · Carlos Amorim · Diogo Bezerra · Júlia Nascimento Barreto</li>
 </ul>
 <p>Developed by the NGR-Dados team (SEPLAG-PE) with UFPE.</p>
 </div>
@@ -353,12 +350,13 @@ Browser ◀──▶ plumber2 server (aurora_app)
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>Andre Leite <br><small class="roles"> Author, maintainer </small>   </li>
-<li>Marcos Wasilew <br><small class="roles"> Author </small>   </li>
-<li>Hugo Vasconcelos <br><small class="roles"> Author </small>   </li>
-<li>Carlos Amorin <br><small class="roles"> Author </small>   </li>
-<li>Diogo Bezerra <br><small class="roles"> Author </small>   </li>
-<li>Júlia Nascimento Barreto <br><small class="roles"> Author </small>   </li>
+<li>André Leite <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/0000-0002-4718-9766" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Marcos Wasiliew <br><small class="roles"> Author </small> <a href="https://orcid.org/0009-0004-4694-3159" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Hugo Vasconcelos <br><small class="roles"> Author </small> <a href="https://orcid.org/0000-0001-6249-0920" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Carlos Amorim <br><small class="roles"> Author </small> <a href="https://orcid.org/0000-0001-6315-8305" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Diogo Bezerra <br><small class="roles"> Author </small> <a href="https://orcid.org/0000-0002-1216-8674" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Júlia Nascimento Barreto <br><small class="roles"> Author </small> <a href="https://orcid.org/0009-0004-2851-7770" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Hortênsia Nunes Braz de Oliveira <br><small class="roles"> Author </small> <a href="https://orcid.org/0009-0002-3638-7211" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
 </ul>
 </div>
 
@@ -369,7 +367,7 @@ Browser ◀──▶ plumber2 server (aurora_app)
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Andre Leite, Marcos Wasilew, Hugo Vasconcelos, Carlos Amorin, Diogo Bezerra, Júlia Nascimento Barreto.</p>
+  <p>Developed by André Leite, Marcos Wasiliew, Hugo Vasconcelos, Carlos Amorim, Diogo Bezerra, Júlia Nascimento Barreto, Hortênsia Nunes Braz de Oliveira.</p>
 </div>
 
 <div class="pkgdown-footer-right">

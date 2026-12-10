@@ -1,5 +1,45 @@
 # Changelog
 
+## aurora 0.1.13
+
+- The package now requires R \>= 4.2, because ‘plumber2’ and ‘waysign’,
+  hard dependencies, do.
+- `aurora_dockerfile(aurora_source = )` now defaults to `"aurora"`, so
+  generated images install the released package from CRAN instead of a
+  pinned GitHub tag. Pass a GitHub spec
+  (e.g. `"aurora-govpe/aurora-rpkg@v0.1.13"`) to install a development
+  version; the “unpinned ref” hint now only fires for GitHub specs
+  without an `@tag`.
+- Author metadata updated: corrected name spellings, added ORCIDs, and
+  added Hortênsia Nunes Braz de Oliveira as an author.
+
+## aurora 0.1.12
+
+CRAN release: 2026-06-24
+
+### CRAN review fixes
+
+- Package code no longer modifies the global environment:
+  [`aurora_app()`](https://aurora-govpe.github.io/aurora-rpkg/reference/aurora_app.md)
+  now sources `helpers/*.R` into a dedicated environment (parented on
+  the global env) and parses each router with `parse_file(env = )` so
+  handlers still resolve helpers, without anything landing in
+  `.GlobalEnv`.
+- The YAML emitters no longer carry a default output path:
+  [`aurora_shinyproxy_yaml()`](https://aurora-govpe.github.io/aurora-rpkg/reference/aurora_shinyproxy_yaml.md)
+  and
+  [`aurora_ruscker_yaml()`](https://aurora-govpe.github.io/aurora-rpkg/reference/aurora_ruscker_yaml.md)
+  take `file = NULL` and require an explicit path when `write = TRUE`
+  (no writes to [`getwd()`](https://rdrr.io/r/base/getwd.html) by
+  default).
+- `DESCRIPTION` adds an auto-linked reference to the ‘plumber2’ web
+  framework.
+
+### Changes
+
+- [`aurora_dockerfile()`](https://aurora-govpe.github.io/aurora-rpkg/reference/aurora_dockerfile.md)
+  default pin bumped to `@v0.1.12`.
+
 ## aurora 0.1.11
 
 ### New
@@ -18,7 +58,7 @@
 ### Changes
 
 - [`aurora_dockerfile()`](https://aurora-govpe.github.io/aurora-rpkg/reference/aurora_dockerfile.md)
-  default pin bumped to `@v0.1.11`.
+  default pin bumped to `@v0.1.11` (now `@v0.1.12`).
 
 ## aurora 0.1.10
 

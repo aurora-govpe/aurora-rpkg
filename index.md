@@ -62,19 +62,16 @@ build_ui <- function() {
 
 ``` r
 
-# From GitHub — latest release (recommended):
-# install.packages("pak")
-pak::pak("aurora-govpe/aurora-rpkg@v0.1.5")
+# From CRAN (recommended):
+install.packages("aurora")
 
 # Development version (main branch):
+# install.packages("pak")
 pak::pak("aurora-govpe/aurora-rpkg")
-
-# From CRAN (once published):
-install.packages("aurora")
 ```
 
-> `remotes`/`devtools` work too:
-> `remotes::install_github("aurora-govpe/aurora-rpkg@v0.1.5")`.
+> A specific release can be pinned by tag:
+> `pak::pak("aurora-govpe/aurora-rpkg@v0.1.13")`.
 
 ## Quick start
 
@@ -185,8 +182,8 @@ reference](https://aurora-govpe.github.io/aurora-rpkg/reference/).
 
 ## Authors
 
-- **Andre Leite** — maintainer (<leite@castlab.org>)
-- Marcos Wasilew · Hugo Vasconcelos · Carlos Amorin · Diogo Bezerra ·
+- **André Leite** — maintainer (<leite@castlab.org>)
+- Marcos Wasiliew · Hugo Vasconcelos · Carlos Amorim · Diogo Bezerra ·
   Júlia Nascimento Barreto
 
 Developed by the NGR-Dados team (SEPLAG-PE) with UFPE.

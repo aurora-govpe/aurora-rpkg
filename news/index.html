@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">aurora</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.13</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,9 +45,31 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/aurora-govpe/aurora-rpkg/blob/v0.1.11/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/aurora-govpe/aurora-rpkg/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.13" id="aurora-0113">aurora 0.1.13<a class="anchor" aria-label="anchor" href="#aurora-0113"></a></h2>
+<ul><li>The package now requires R &gt;= 4.2, because ‘plumber2’ and ‘waysign’, hard dependencies, do.</li>
+<li>
+<code>aurora_dockerfile(aurora_source = )</code> now defaults to <code>"aurora"</code>, so generated images install the released package from CRAN instead of a pinned GitHub tag. Pass a GitHub spec (e.g. <code>"aurora-govpe/aurora-rpkg@v0.1.13"</code>) to install a development version; the “unpinned ref” hint now only fires for GitHub specs without an <code>@tag</code>.</li>
+<li>Author metadata updated: corrected name spellings, added ORCIDs, and added Hortênsia Nunes Braz de Oliveira as an author.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.12" id="aurora-0112">aurora 0.1.12<a class="anchor" aria-label="anchor" href="#aurora-0112"></a></h2><p class="text-muted">CRAN release: 2026-06-24</p>
+<div class="section level3">
+<h3 id="cran-review-fixes-0-1-12">CRAN review fixes<a class="anchor" aria-label="anchor" href="#cran-review-fixes-0-1-12"></a></h3>
+<ul><li>Package code no longer modifies the global environment: <code><a href="../reference/aurora_app.html">aurora_app()</a></code> now sources <code>helpers/*.R</code> into a dedicated environment (parented on the global env) and parses each router with <code>parse_file(env = )</code> so handlers still resolve helpers, without anything landing in <code>.GlobalEnv</code>.</li>
+<li>The YAML emitters no longer carry a default output path: <code><a href="../reference/aurora_shinyproxy_yaml.html">aurora_shinyproxy_yaml()</a></code> and <code><a href="../reference/aurora_ruscker_yaml.html">aurora_ruscker_yaml()</a></code> take <code>file = NULL</code> and require an explicit path when <code>write = TRUE</code> (no writes to <code><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd()</a></code> by default).</li>
+<li>
+<code>DESCRIPTION</code> adds an auto-linked reference to the ‘plumber2’ web framework.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="changes-0-1-12">Changes<a class="anchor" aria-label="anchor" href="#changes-0-1-12"></a></h3>
+<ul><li>
+<code><a href="../reference/aurora_dockerfile.html">aurora_dockerfile()</a></code> default pin bumped to <code>@v0.1.12</code>.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.11" id="aurora-0111">aurora 0.1.11<a class="anchor" aria-label="anchor" href="#aurora-0111"></a></h2>
 <div class="section level3">
@@ -58,7 +80,7 @@
 <div class="section level3">
 <h3 id="changes-0-1-11">Changes<a class="anchor" aria-label="anchor" href="#changes-0-1-11"></a></h3>
 <ul><li>
-<code><a href="../reference/aurora_dockerfile.html">aurora_dockerfile()</a></code> default pin bumped to <code>@v0.1.11</code>.</li>
+<code><a href="../reference/aurora_dockerfile.html">aurora_dockerfile()</a></code> default pin bumped to <code>@v0.1.11</code> (now <code>@v0.1.12</code>).</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -224,7 +246,7 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Andre Leite, Marcos Wasilew, Hugo Vasconcelos, Carlos Amorin, Diogo Bezerra, Júlia Nascimento Barreto.</p>
+  <p>Developed by André Leite, Marcos Wasiliew, Hugo Vasconcelos, Carlos Amorim, Diogo Bezerra, Júlia Nascimento Barreto, Hortênsia Nunes Braz de Oliveira.</p>
 </div>
 
 <div class="pkgdown-footer-right">
