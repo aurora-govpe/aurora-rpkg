@@ -185,8 +185,8 @@ reference](https://aurora-govpe.github.io/aurora-rpkg/reference/).
 
 ## Authors
 
-- **André Leite** — maintainer (<leite@castlab.org>)
-- Marcos Wasiliew · Hugo Vasconcelos · Carlos Amorim · Diogo Bezerra ·
+- **Andre Leite** — maintainer (<leite@castlab.org>)
+- Marcos Wasilew · Hugo Vasconcelos · Carlos Amorin · Diogo Bezerra ·
   Júlia Nascimento Barreto
 
 Developed by the NGR-Dados team (SEPLAG-PE) with UFPE.
