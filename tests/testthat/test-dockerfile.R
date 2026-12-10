@@ -15,7 +15,7 @@ test_that("debian flavor (default) targets rocker + PPM binaries", {
   expect_match(df, "packagemanager.posit.co", fixed = TRUE)
   expect_match(df, "HTTPUserAgent", fixed = TRUE)
   expect_match(df, "install.packages(c('plumber2'", fixed = TRUE)
-  expect_match(df, "pak::pak('aurora-govpe/aurora-rpkg@v0.1.12')", fixed = TRUE)
+  expect_match(df, "pak::pak('aurora')", fixed = TRUE)
   expect_match(df, "CMD [\"Rscript\", \"api.R\"]", fixed = TRUE)
 })
 
@@ -28,8 +28,7 @@ test_that("alpine flavor targets r-minimal + installr", {
   expect_match(df, "-a \"", fixed = TRUE)        # runtime libs
   expect_no_match(df, "gdal")                    # geo not in the baseline
   expect_match(df, "plumber2", fixed = TRUE)
-  expect_match(df, "aurora-govpe/aurora-rpkg", fixed = TRUE)
-  expect_match(df, "Rcppcore/Rcpp", fixed = TRUE) # musl workaround
+  expect_match(df, " aurora Rcppcore/Rcpp", fixed = TRUE) # CRAN aurora + musl workaround
   expect_no_match(df, "packagemanager.posit.co")  # no PPM on alpine
 })
 
@@ -168,4 +167,18 @@ test_that("debian generates a specific locale with locale-gen (not for C.UTF-8)"
   expect_match(df, "pt_BR.UTF-8 UTF-8", fixed = TRUE)
   df0 <- aurora_dockerfile(app, flavor = "debian", locale = "C.UTF-8", write = FALSE)
   expect_false(grepl("locale-gen", df0, fixed = TRUE))
+})
+
+test_that("aurora_source: CRAN default, GitHub specs pass through, unpinned hint", {
+  d <- make_app()
+  df <- aurora_dockerfile(d, write = FALSE,
+                          aurora_source = "aurora-govpe/aurora-rpkg@v0.1.13")
+  expect_match(df, "pak::pak('aurora-govpe/aurora-rpkg@v0.1.13')", fixed = TRUE)
+  # the hint is emitted after writing; only an unpinned GitHub ref triggers it
+  msgs <- function(...) {
+    paste(cli::cli_fmt(aurora_dockerfile(d, ...)), collapse = "\n")
+  }
+  expect_no_match(msgs(), "unpinned")
+  expect_no_match(msgs(aurora_source = "aurora-govpe/aurora-rpkg@v0.1.13"), "unpinned")
+  expect_match(msgs(aurora_source = "aurora-govpe/aurora-rpkg"), "unpinned")
 })
